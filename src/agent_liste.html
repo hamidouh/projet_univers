@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Univers Consulting - Liste des Agents</title>
+
+    <link href="fontawesome/css/all.min.css" rel="stylesheet"/>
+    <link href="DataTables/datatables.min.css" rel="stylesheet"/>
+    <link href="src/css/output.css" rel="stylesheet"/>
+</head>
+<body class="bg-gray-100 min-h-screen flex font-sans">
+
+    <div id="overlay" onclick="closeSidebar()"></div>
+
+    <aside id="sidebar" class="fixed top-0 left-0 bottom-0 z-20 h-screen bg-univers-green text-white flex flex-col justify-between overflow-hidden shadow-xl">
+        <div>
+            <div class="flex items-center h-20 px-3 mb-4" style="min-width:240px">
+                <button onclick="toggleSidebar()" class="w-11 h-11 flex items-center justify-center rounded-lg hover:bg-univers-orange/50 transition-colors shrink-0 cursor-pointer border-0 bg-transparent text-white text-xl">
+                    <i id="menuIcon" class="fas fa-bars"></i>
+                </button>
+                <div id="sidebarLogo" class="ml-3">
+                    <img src="LOGojpg-removebg-preview.png" alt="Logo" class="h-12 object-contain bg-white rounded-lg p-2" onerror="this.outerHTML='<span class=\'text-white font-bold text-sm\'>Univers<br>Consulting</span>'" />
+                </div>
+            </div>
+
+            <ul class="space-y-1 px-2" style="min-width:240px">
+                <li>
+                    <a href="index.html" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-univers-orange/70 text-white no-underline font-medium whitespace-nowrap transition-colors">
+                        <i class="fas fa-tachometer-alt text-lg w-5 text-center shrink-0"></i>
+                        <span class="nav-label text-sm">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="agent_liste.html" class="flex items-center gap-3 px-3 py-3 rounded-lg bg-univers-orange text-white no-underline font-medium whitespace-nowrap">
+                        <i class="fas fa-user text-lg w-5 text-center shrink-0"></i>
+                        <span class="nav-label text-sm">Agents</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-univers-orange/70 text-white no-underline font-medium whitespace-nowrap transition-colors">
+                        <i class="fas fa-building text-lg w-5 text-center shrink-0"></i>
+                        <span class="nav-label text-sm">Cabinet Infos</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-univers-orange/70 text-white no-underline font-medium whitespace-nowrap transition-colors">
+                        <i class="fas fa-envelope text-lg w-5 text-center shrink-0"></i>
+                        <span class="nav-label text-sm">Contact message</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-univers-orange/70 text-white no-underline font-medium whitespace-nowrap transition-colors">
+                        <i class="fas fa-lightbulb text-lg w-5 text-center shrink-0"></i>
+                        <span class="nav-label text-sm">Expertise</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-univers-orange/70 text-white no-underline font-medium whitespace-nowrap transition-colors">
+                        <i class="fas fa-handshake text-lg w-5 text-center shrink-0"></i>
+                        <span class="nav-label text-sm">Partenaires</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-univers-orange/70 text-white no-underline font-medium whitespace-nowrap transition-colors">
+                        <i class="fas fa-diagram-project text-lg w-5 text-center shrink-0"></i>
+                        <span class="nav-label text-sm">Projets</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="px-2 pb-4" style="min-width:240px">
+            <a href="#" class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-red-600/50 text-white no-underline whitespace-nowrap transition-colors">
+                <i class="fas fa-sign-out-alt text-lg w-5 text-center text-red-300 shrink-0"></i>
+                <span class="nav-label text-sm">Deconnexion</span>
+            </a>
+        </div>
+    </aside>
+
+    <div id="mainContent" class="flex-1 min-w-0 flex flex-col min-h-screen">
+
+        <header class="m-4 bg-white rounded-xl py-3 px-8 flex justify-between items-center shadow-sm">
+            <div>
+                <span class="text-xs font-semibold tracking-wider text-univers-orange uppercase">Univers Consulting</span>
+                <h2 class="text-2xl font-bold text-gray-800">Administrateur</h2>
+            </div>
+            <img src="./Images/profile.jpg" alt="User" class="w-14 h-14 rounded-full border-2 border-univers-green" onerror="this.src='https://api.dicebear.com/7.x/identicon/svg?seed=Univers'" />
+        </header>
+
+        <main class="px-4 pb-6 space-y-4 grow">
+
+            <div class="p-4 bg-white mt-2 ml-4 border-l-4 border-univers-orange rounded-sm text-sm shadow-sm">
+                <ul class="flex gap-2 text-gray-600">
+                    <li><a href="index.html" class="text-univers-green hover:text-univers-orange font-medium">Accueil</a></li>
+                    <li class="text-gray-400">/</li>
+                    <li><span class="text-univers-orange font-medium">Agents</span></li>
+                </ul>
+            </div>
+
+            <section class="bg-white p-6 rounded-xl shadow-sm">
+
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+                    <h3 class="text-sm font-bold text-univers-orange uppercase tracking-wide">
+                        Liste des agents
+                    </h3>
+                    <a href="agent_ajout.html">
+                        <button class="flex items-center gap-2 py-2 px-5 bg-univers-green hover:bg-univers-green-light text-white rounded-lg shadow transition-colors duration-300 font-semibold text-sm">
+                            <i class="fas fa-plus"></i>
+                            Ajouter un agent
+                        </button>
+                    </a>
+                </div>
+
+                <div class="overflow-x-auto rounded-lg p-1">
+                    <table id="monTableau" class="table w-full border border-gray-100 display">
+                        <thead class="bg-gray-50 text-gray-700">
+                            <tr>
+                                <th class="p-3 text-left">#</th>
+                                <th class="p-3 text-left">Nom</th>
+                                <th class="p-3 text-left">Prénom</th>
+                                <th class="p-3 text-left">Contact</th>
+                                <th class="p-3 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-700 divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/50">
+                                <td class="p-3">1</td>
+                                <td class="p-3 font-semibold text-gray-900">Ali</td>
+                                <td class="p-3">Ousseni</td>
+                                <td class="p-3">90 88 77 66</td>
+                                <td class="p-3">
+                                    <div class="flex justify-center gap-2">
+                                        <a href="#" class="no-underline">
+                                            <button class="btn btn-sm btn-outline btn-success flex items-center gap-1">
+                                                <i class="fas fa-edit"></i> <span class="hidden sm:inline">Modifier</span>
+                                            </button>
+                                        </a>
+                                        <button class="btn btn-sm btn-outline btn-error flex items-center gap-1">
+                                            <i class="fas fa-trash"></i> <span class="hidden sm:inline">Supprimer</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/50">
+                                <td class="p-3">2</td>
+                                <td class="p-3 font-semibold text-gray-900">Moussa</td>
+                                <td class="p-3">Ibrahim</td>
+                                <td class="p-3">91 23 45 67</td>
+                                <td class="p-3">
+                                    <div class="flex justify-center gap-2">
+                                        <a href="#" class="no-underline">
+                                            <button class="btn btn-sm btn-outline btn-success flex items-center gap-1">
+                                                <i class="fas fa-edit"></i> <span class="hidden sm:inline">Modifier</span>
+                                            </button>
+                                        </a>
+                                        <button class="btn btn-sm btn-outline btn-error flex items-center gap-1">
+                                            <i class="fas fa-trash"></i> <span class="hidden sm:inline">Supprimer</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/50">
+                                <td class="p-3">3</td>
+                                <td class="p-3 font-semibold text-gray-900">Fatima</td>
+                                <td class="p-3">Adamou</td>
+                                <td class="p-3">97 65 43 21</td>
+                                <td class="p-3">
+                                    <div class="flex justify-center gap-2">
+                                        <a href="#" class="no-underline">
+                                            <button class="btn btn-sm btn-outline btn-success flex items-center gap-1">
+                                                <i class="fas fa-edit"></i> <span class="hidden sm:inline">Modifier</span>
+                                            </button>
+                                        </a>
+                                        <button class="btn btn-sm btn-outline btn-error flex items-center gap-1">
+                                            <i class="fas fa-trash"></i> <span class="hidden sm:inline">Supprimer</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+        <!-- Footer -->
+        <footer class="bg-univers-green text-white font-bold text-center py-6 mt-12">
+            <p>&copy; 2026 Abdoul Hamid Seidou Malam Moussa ❤ — Tous droits réservés.</p>
+        </footer>
+    </div>
+
+    <script src="jquerry/jquerry.js"></script>
+    <script src="DataTables/datatables.min.js"></script>
+
+    <script>
+        // ── Sidebar Logic ──
+        let sidebarOpen = false;
+
+        function toggleSidebar() {
+            sidebarOpen ? closeSidebar() : openSidebar();
+        }
+
+        function openSidebar() {
+            sidebarOpen = true;
+            document.getElementById('sidebar').classList.add('open');
+            document.getElementById('menuIcon').className = 'fas fa-times';
+            document.getElementById('overlay').classList.add('show');
+            if (window.innerWidth >= 768) {
+                document.getElementById('mainContent').classList.add('shifted');
+            }
+        }
+
+        function closeSidebar() {
+            sidebarOpen = false;
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('menuIcon').className = 'fas fa-bars';
+            document.getElementById('overlay').classList.remove('show');
+            document.getElementById('mainContent').classList.remove('shifted');
+        }
+
+        // ── Configuration DataTables en Français ──
+        $(document).ready(function () {
+            $('#monTableau').DataTable({
+                responsive: true,
+            });
+        });
+    </script>
+
+</body>
+</html>

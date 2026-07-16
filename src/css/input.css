@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* COULEURS PERSONNALISEES DE  Univers Consulting */
+@layer base {
+  :root {
+    --univers-green: #006738;
+    --univers-green-light: #3AB54A;
+    --univers-orange: #F06D1D;
+  }
+}
+
+@theme{
+    --color-univers-green: #006738;
+    --color-univers-green-light: #3AB54A;
+    --color-univers-orange: #F06D1D;
+}
+
+/* PERSONNALISATION DE NOTRE STYLE CSS */
+#sidebar {
+    width: 70px;
+    transition: width 0.4s ease;
+}
+#sidebar.open {
+    width: 240px;
+}
+
+.nav-label {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: opacity 0.25s ease, width 0.4s ease;
+    display: inline-block;
+}
+#sidebar.open .nav-label {
+    opacity: 1;
+    width: 150px;
+}
+
+#sidebarLogo {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+    transition: opacity 0.3s ease, width 0.4s ease;
+}
+#sidebar.open #sidebarLogo {
+    opacity: 1;
+    width: 110px;
+}
+
+#mainContent {
+    padding-left: 70px;
+    transition: padding-left 0.4s ease;
+}
+
+@media (min-width: 768px) {
+    #mainContent.shifted {
+        padding-left: 240px;
+    }
+}
+
+#overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 10;
+}
+#overlay.show { display: block; }

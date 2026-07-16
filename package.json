@@ -1,0 +1,35 @@
+{
+  "name": "dashboard_univers_consulting",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  "dev": "tailwindcss -i ./src/css/input.css -o ./src/css/output.css --watch",
+  "build": "tailwindcss -i ./src/css/input.css -o ./src/css/output.css --minify"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "autoprefixer": "^10.5.2",
+    "daisyui": "^5.6.6",
+    "postcss": "^8.5.16",
+    "tailwindcss": "^4.3.2"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.2",
+    "baseline-browser-mapping": "^2.10.40",
+    "browserslist": "^4.28.4",
+    "caniuse-lite": "^1.0.30001800",
+    "electron-to-chromium": "^1.5.382",
+    "escalade": "^3.2.0",
+    "fraction.js": "^5.3.4",
+    "nanoid": "^3.3.15",
+    "node-releases": "^2.0.50",
+    "picocolors": "^1.1.1",
+    "postcss-value-parser": "^4.2.0",
+    "source-map-js": "^1.2.1",
+    "update-browserslist-db": "^1.2.3"
+  }
+}
